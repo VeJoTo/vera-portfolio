@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpinBadge from '../components/SpinBadge.astro';
+import portrait from '../assets/vera-portrait.jpg';
 const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro / React)', '3D / WebGL'];
 const currently = ['Fresh out of my BA — on the hunt for my first design role', 'Shaping design-system tooling at Everviz', 'Probably reorganising my Figma layers'];
 ---
@@ -17,7 +19,14 @@ const currently = ['Fresh out of my BA — on the hunt for my first design role'
     </div>
 
     <aside class="about-side" data-reveal style="--reveal-delay:140ms">
-      <div class="about-badge"><SpinBadge text="LET'S WORK TOGETHER ✦ SAY HEI ✦ " size={118} /></div>
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <Image src={portrait} alt="Portrait of Vera Tornes" widths={[314, 560]} sizes="(max-width: 760px) 100vw, 340px" />
+        </div>
+        <span class="portrait-cap">That's me ✦</span>
+      </div>
+
+      <div class="about-badge"><SpinBadge text="LET'S WORK TOGETHER ✦ SAY HEI ✦ " size={104} /></div>
 
       <span class="label">Skills &amp; tools</span>
       <ul class="skill-pills">{skills.map((s) => <li class="pill">{s}</li>)}</ul>
@@ -45,6 +54,13 @@ const currently = ['Fresh out of my BA — on the hunt for my first design role'
   .about-cv { margin-top: var(--s-3); }
 
   .about-side { display: flex; flex-direction: column; gap: var(--s-2); }
+  .portrait-wrap { margin-bottom: var(--s-2); }
+  .portrait-frame {
+    border-radius: var(--r-card); overflow: clip;
+    border: 1px solid var(--c-line); background: var(--c-bg);
+  }
+  .portrait-frame :global(img) { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+  .portrait-cap { display: block; margin-top: var(--s-1); font-family: var(--font-serif); font-style: italic; color: var(--c-muted); font-size: var(--fs-small); }
   .about-badge { align-self: flex-start; margin-bottom: var(--s-2); }
   .skill-pills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-3); display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .skill-pills .pill { color: var(--c-ink); }
