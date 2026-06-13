@@ -9,24 +9,27 @@ const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 <header class="site-header container">
-  <a href="/" class="brand link-draw">Vera Canuto</a>
+  <a href="/" class="brand">Vera <em>Canuto</em><span class="brand-mark">✦</span></a>
   <nav>
     {nav.map((n) => (
-      <a href={n.href} class:list={['nav-link', 'link-draw', { active: isActive(n.href) }]}>{n.label}</a>
+      <a href={n.href} class:list={['nav-pill', { active: isActive(n.href) }]}>{n.label}</a>
     ))}
   </nav>
 </header>
 
 <style>
-  .site-header { display: flex; justify-content: space-between; align-items: baseline; padding-block: var(--s-3); }
-  .brand { font-family: var(--font-serif); font-size: 1.25rem; }
-  nav { display: flex; gap: var(--s-3); }
-  .nav-link {
-    font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--c-muted); transition: color var(--dur-1) var(--ease-out);
+  .site-header { display: flex; justify-content: space-between; align-items: center; padding-block: var(--s-3); gap: var(--s-2); flex-wrap: wrap; }
+  .brand { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 580; display: inline-flex; align-items: baseline; gap: 0.15em; }
+  .brand em { font-style: italic; }
+  .brand-mark { color: var(--c-pop); font-size: 0.7em; margin-left: 0.1em; }
+  nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-pill {
+    padding: 0.4em 0.95em; border-radius: var(--r-pill);
+    border: 1px solid var(--c-line);
+    font-family: var(--font-sans); font-size: var(--fs-small);
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted);
+    transition: border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
   }
-  .nav-link:hover { color: var(--c-ink); }
-  .nav-link.active { color: var(--c-ink); }
-  /* keep the underline drawn on the current page */
-  .nav-link.active::after { transform: scaleX(1); }
+  .nav-pill:hover { text-decoration: none; border-color: var(--c-ink); color: var(--c-ink); }
+  .nav-pill.active { background: var(--c-pop); border-color: var(--c-pop); color: var(--c-on-pop); }
 </style>

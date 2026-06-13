@@ -1,19 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-interface Props { entry: CollectionEntry<'work'>; }
-const { entry } = Astro.props;
+interface Props { entry: CollectionEntry<'work'>; index?: number; }
+const { entry, index } = Astro.props;
 const { title, role, year, summary, cover } = entry.data;
+const num = index != null ? String(index + 1).padStart(2, '0') : null;
 ---
 <a class="card" href={`/work/${entry.id}`}>
   <div class="card-media" transition:name={`cover-${entry.id}`}>
     <Image src={cover} alt={`${title} cover`} widths={[400, 800, 1200]} sizes="(max-width: 700px) 100vw, 50vw" />
+    {num && <span class="card-num">{num}</span>}
+    <span class="card-arrow circle-arrow" aria-hidden="true">↗</span>
   </div>
   <div class="card-body">
     <span class="label">{role} · {year}</span>
     <h3>{title}</h3>
     <p class="muted">{summary}</p>
-    <span class="card-cue" aria-hidden="true">View project <span class="arrow">&#8599;</span></span>
   </div>
 </a>
 
@@ -21,10 +23,9 @@ const { title, role, year, summary, cover } = entry.data;
   .card { display: block; transition: transform var(--dur-2) var(--ease-out); }
   .card:hover { text-decoration: none; transform: translateY(-4px); }
   .card-media {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--c-surface);
-    border: 1px solid var(--c-line);
+    position: relative;
+    aspect-ratio: 4 / 3; overflow: clip; border-radius: var(--r-card);
+    background: var(--c-surface); border: 1px solid var(--c-line);
     box-shadow: 0 0 0 rgba(60, 40, 20, 0);
     transition: box-shadow var(--dur-2) var(--ease-out);
   }
@@ -34,18 +35,22 @@ const { title, role, year, summary, cover } = entry.data;
     transition: transform var(--dur-3) var(--ease-out);
   }
   .card:hover .card-media :global(img) { transform: scale(1.04); }
+  .card-num {
+    position: absolute; top: 0.7rem; left: 0.7rem;
+    padding: 0.1em 0.65em; border-radius: var(--r-pill);
+    background: var(--c-bg); color: var(--c-ink);
+    font-family: var(--font-serif); font-style: italic; font-size: 1rem;
+  }
+  .card-arrow {
+    position: absolute; right: 0.7rem; bottom: 0.7rem;
+    background: var(--c-bg); border-color: var(--c-bg);
+    opacity: 0; transform: translateY(8px);
+  }
+  .card:hover .card-arrow, .card:focus-visible .card-arrow {
+    opacity: 1; transform: none;
+    background: var(--c-pop); border-color: var(--c-pop); color: var(--c-on-pop);
+  }
   .card-body { padding-top: var(--s-2); }
   .card-body h3 { margin: var(--s-1) 0; transition: color var(--dur-1) var(--ease-out); }
-  .card:hover .card-body h3 { color: var(--c-accent); }
-  .card-cue {
-    display: inline-flex; align-items: center; gap: 0.4em;
-    margin-top: var(--s-2);
-    font-family: var(--font-sans); font-size: var(--fs-small);
-    letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-faint);
-    opacity: 0; transform: translateY(4px);
-    transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
-  }
-  .card:hover .card-cue, .card:focus-visible .card-cue { opacity: 1; transform: none; }
-  .card-cue .arrow { transition: transform var(--dur-2) var(--ease-out); }
-  .card:hover .card-cue .arrow { transform: translate(2px, -2px); }
+  .card:hover .card-body h3 { color: var(--c-pop); }
 </style>

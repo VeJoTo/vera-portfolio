@@ -14,7 +14,7 @@ const work = (await getCollection('work')).sort(
     <div class="work-grid">
       {work.map((entry, i) => (
         <div class="reveal-item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
-          <CaseStudyCard entry={entry} />
+          <CaseStudyCard entry={entry} index={i} />
         </div>
       ))}
     </div>

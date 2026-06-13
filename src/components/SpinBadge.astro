@@ -1,0 +1,28 @@
+---
+interface Props { text?: string; size?: number; }
+const { text = 'AVAILABLE FOR WORK ✦ BERGEN, NO ✦ ', size = 130 } = Astro.props;
+const pathId = `spin-${text.length}-${size}`;
+---
+<div class="spin-badge" style={`--size:${size}px`} aria-hidden="true">
+  <svg class="spin-badge__svg" viewBox="0 0 100 100">
+    <defs>
+      <path id={pathId} fill="none" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+    </defs>
+    <text class="spin-badge__text"><textPath href={`#${pathId}`} startOffset="0">{text}</textPath></text>
+  </svg>
+  <span class="spin-badge__center">↗</span>
+</div>
+
+<style>
+  .spin-badge { position: relative; width: var(--size); height: var(--size); display: grid; place-items: center; flex: none; }
+  .spin-badge__svg { width: 100%; height: 100%; animation: badge-spin 16s linear infinite; }
+  .spin-badge__text {
+    font-family: var(--font-sans); font-size: 6.6px; font-weight: 600;
+    letter-spacing: 0.14em; fill: var(--c-pop);
+  }
+  .spin-badge__center {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 1.5rem; color: var(--c-pop);
+  }
+  @keyframes badge-spin { to { transform: rotate(360deg); } }
+</style>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
+import SpinBadge from '../components/SpinBadge.astro';
 
 const featured = (await getCollection('work'))
   .filter((e) => e.data.featured)
@@ -9,30 +10,60 @@ const featured = (await getCollection('work'))
 ---
 <BaseLayout title="Vera Canuto — Interaction & UX Designer">
   <section class="hero container">
-    <span class="label" data-reveal style="--reveal-delay:0ms">Available for design roles</span>
-    <h1 data-reveal style="--reveal-delay:90ms">Interaction &amp; UX&nbsp;Designer crafting clear, human products.</h1>
-    <p class="prose muted" data-reveal style="--reveal-delay:200ms">I'm Vera — a Media &amp; Interaction Design student at the University of Bergen. I research, design, and build digital experiences end to end.</p>
+    <div class="hero-text">
+      <span class="pill pill--pop hero-kicker" data-reveal>✦ Open to design roles</span>
+      <h1 class="hero-title" data-reveal style="--reveal-delay:90ms">Interaction &amp; UX designer crafting <em>clear, human</em> products.</h1>
+      <p class="hero-intro muted" data-reveal style="--reveal-delay:180ms">Hei, I'm Vera — a Media &amp; Interaction Design student in Bergen who researches, designs, and builds digital things end to end.</p>
+      <div class="hero-actions" data-reveal style="--reveal-delay:260ms">
+        <a class="btn-pill" href="/work">See my work <span class="arrow">↗</span></a>
+        <a class="hero-secondary link-draw" href="/about">More about me</a>
+      </div>
+    </div>
+    <div class="hero-badge" data-reveal style="--reveal-delay:220ms">
+      <SpinBadge />
+    </div>
   </section>
 
-  <section class="container">
-    <h2 class="label section-label" data-reveal>Selected Work</h2>
+  <section class="container work-section">
+    <div class="work-head" data-reveal>
+      <h2 class="label section-label">Selected Work</h2>
+      <span class="work-count">{featured.length} projects</span>
+    </div>
     <div class="work-grid">
       {featured.map((entry, i) => (
         <div class="reveal-item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
-          <CaseStudyCard entry={entry} />
+          <CaseStudyCard entry={entry} index={i} />
         </div>
       ))}
     </div>
     <p class="see-all" data-reveal>
-      <a class="see-all-link link-draw" href="/work">See all work <span class="arrow">&#8594;</span></a>
+      <a class="see-all-link link-draw" href="/work">See all work <span class="arrow">→</span></a>
     </p>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { padding-block: var(--s-6) var(--s-5); }
-  .hero h1 { max-width: 18ch; }
-  .section-label { display: block; margin-bottom: var(--s-3); }
+  .hero {
+    padding-block: var(--s-5) var(--s-6);
+    display: grid; grid-template-columns: 1fr auto; gap: var(--s-4);
+    align-items: start;
+  }
+  .hero-kicker { margin-bottom: var(--s-3); }
+  .hero-title { font-size: clamp(2.6rem, 6.5vw, 5rem); max-width: 15ch; }
+  .hero-title em { font-style: italic; color: var(--c-pop); }
+  .hero-intro { max-width: 42ch; margin-top: var(--s-3); font-size: 1.15rem; }
+  .hero-actions { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4); flex-wrap: wrap; }
+  .hero-secondary { font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+  .hero-badge { justify-self: end; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-badge { justify-self: start; order: -1; margin-bottom: var(--s-2); }
+  }
+
+  .work-section { padding-top: var(--s-3); }
+  .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-3); }
+  .section-label { display: block; margin: 0; }
+  .work-count { font-family: var(--font-serif); font-style: italic; color: var(--c-muted); }
   .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
   .see-all { margin-top: var(--s-4); font-family: var(--font-serif); font-size: var(--fs-h3); }
   .see-all-link { display: inline-flex; align-items: center; gap: 0.4em; }

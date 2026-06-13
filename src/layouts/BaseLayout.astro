@@ -32,7 +32,18 @@ const { title, description = 'Vera Canuto — Interaction & UX Designer based in
       <slot />
     </main>
     <SiteFooter />
-    <div class="cursor-accent" aria-hidden="true" transition:persist="cursor-accent"></div>
+    <div class="cursor-accent" aria-hidden="true" transition:persist="cursor-accent">
+      <svg class="cursor-flower" viewBox="0 0 24 24">
+        <g fill="var(--c-accent)">
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(0 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(72 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(144 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(216 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(288 12 12)" />
+        </g>
+        <circle cx="12" cy="12" r="2.8" fill="var(--c-pop)" />
+      </svg>
+    </div>
 
     <script>
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
