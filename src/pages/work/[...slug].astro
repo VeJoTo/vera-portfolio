@@ -4,22 +4,29 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const work = await getCollection('work');
-  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const work = (await getCollection('work')).sort(
+    (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
+  );
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const { title, role, year, summary, tags, cover, liveEmbed } = entry.data;
 const { Content } = await render(entry);
+const hasNext = next && next.id !== entry.id;
 ---
 <BaseLayout title={`${title} — Vera Tornes`} description={summary}>
   <article>
     <header class="cs-header container">
+      <a class="cs-back pill" href="/work"><span class="cs-back-arrow">←</span> All work</a>
       <span class="label" data-reveal style="--reveal-delay:0ms">{role} · {year}</span>
       <h1 data-reveal style="--reveal-delay:80ms">{title}</h1>
       <p class="prose muted summary" data-reveal style="--reveal-delay:170ms">{summary}</p>
       {tags.length > 0 && (
-        <ul class="tags" data-reveal style="--reveal-delay:240ms">{tags.map((t) => <li>{t}</li>)}</ul>
+        <ul class="tags" data-reveal style="--reveal-delay:240ms">{tags.map((t) => <li class="pill">{t}</li>)}</ul>
       )}
     </header>
 
@@ -43,24 +50,33 @@ const { Content } = await render(entry);
         </div>
       </div>
     )}
+
+    {hasNext && (
+      <nav class="cs-next container" data-reveal>
+        <a class="cs-next-link" href={`/work/${next.id}`}>
+          <span class="label">Next project</span>
+          <span class="cs-next-row">
+            <span class="cs-next-title">{next.data.title}</span>
+            <span class="circle-arrow cs-next-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </nav>
+    )}
   </article>
 </BaseLayout>
 
 <style>
-  .cs-header { padding-block: var(--s-5) var(--s-3); }
+  .cs-header { padding-block: var(--s-4) var(--s-3); }
+  .cs-back { margin-bottom: var(--s-3); }
+  .cs-back-arrow { transition: transform var(--dur-2) var(--ease-out); display: inline-block; }
+  .cs-back:hover { text-decoration: none; border-color: var(--c-ink); color: var(--c-ink); }
+  .cs-back:hover .cs-back-arrow { transform: translateX(-3px); }
   .summary { margin-top: var(--s-2); font-size: var(--fs-h3); }
-  .tags { list-style: none; display: flex; gap: var(--s-1); flex-wrap: wrap; padding: 0; margin-top: var(--s-3); }
-  .tags li { font-size: var(--fs-small); border: 1px solid var(--c-line); padding: 0.2em 0.7em; border-radius: 999px; color: var(--c-muted); }
+  .tags { list-style: none; display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0; margin-top: var(--s-3); }
 
   .cs-cover { margin-block: var(--s-3) var(--s-5); }
-  .cs-cover-frame {
-    aspect-ratio: 16 / 10;
-    overflow: clip;
-    border: 1px solid var(--c-line);
-  }
+  .cs-cover-frame { aspect-ratio: 16 / 10; overflow: clip; border-radius: var(--r-card); border: 1px solid var(--c-line); }
   .cs-cover-frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
-
-  /* Subtle scroll-driven parallax — progressive enhancement, motion-safe */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .cs-cover-frame :global(img) {
@@ -69,16 +85,29 @@ const { Content } = await render(entry);
         animation-timeline: view();
         animation-range: cover;
       }
-      @keyframes cover-parallax {
-        from { transform: translateY(-6%); }
-        to { transform: translateY(6%); }
-      }
+      @keyframes cover-parallax { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
     }
   }
 
-  .cs-body :global(h2) { margin-top: var(--s-5); }
-  .cs-body :global(img) { margin-block: var(--s-3); border: 1px solid var(--c-line); }
+  /* Numbered section headings — matches the numbered cards motif */
+  .cs-body { counter-reset: section; }
+  .cs-body :global(h2) { display: flex; align-items: baseline; gap: 0.7rem; margin-top: var(--s-5); }
+  .cs-body :global(h2)::before {
+    counter-increment: section;
+    content: '0' counter(section);
+    font-style: italic; color: var(--c-pop); font-size: 0.5em; letter-spacing: 0;
+  }
+  .cs-body :global(img) { margin-block: var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--c-line); }
+
   .cs-embed { margin-top: var(--s-5); }
-  .embed-frame { aspect-ratio: 16 / 9; margin-top: var(--s-2); border: 1px solid var(--c-line); }
+  .embed-frame { aspect-ratio: 16 / 9; margin-top: var(--s-2); border-radius: var(--r-card); overflow: clip; border: 1px solid var(--c-line); }
   .embed-frame iframe { width: 100%; height: 100%; border: 0; }
+
+  .cs-next { margin-top: var(--s-6); }
+  .cs-next-link { display: block; border-top: 1px solid var(--c-line); padding-top: var(--s-3); }
+  .cs-next-link:hover { text-decoration: none; }
+  .cs-next-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-1); }
+  .cs-next-title { font-family: var(--font-serif); font-size: var(--fs-h2); transition: color var(--dur-1) var(--ease-out); }
+  .cs-next-link:hover .cs-next-title { color: var(--c-pop); }
+  .cs-next-link:hover .cs-next-arrow { background: var(--c-pop); border-color: var(--c-pop); color: var(--c-on-pop); transform: translate(3px, -3px); }
 </style>

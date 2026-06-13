@@ -1,31 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro/React)', '3D / WebGL'];
+import SpinBadge from '../components/SpinBadge.astro';
+const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro / React)', '3D / WebGL'];
+const currently = ['Wrapping a bachelor thesis on engaging young people with research through 3D', 'Shaping design-system tooling at Everviz', 'Probably reorganising my Figma layers'];
 ---
 <BaseLayout title="About — Vera Tornes" description="About Vera Tornes, Interaction & UX Designer in Bergen.">
   <section class="container about">
-    <div class="about-text prose" data-reveal style="--reveal-delay:0ms">
-      <span class="label">About</span>
-      <h1>Designer, researcher, builder.</h1>
-      <p>I'm Vera Tornes, a Media &amp; Interaction Design student at the University of Bergen. I care about products that are clear, human, and genuinely useful — and I like being involved from research through to a working interface.</p>
-      <p>Recently I've been building an interactive 3D gallery for my bachelor thesis and shaping design-system tooling at Everviz.</p>
-      <p><a class="cv-link link-draw" href="/cv.pdf">Download CV (PDF) <span class="arrow">&#8594;</span></a></p>
+    <div class="about-text" data-reveal style="--reveal-delay:0ms">
+      <span class="pill pill--pop">✦ About me</span>
+      <h1>Designer, <em>researcher</em>, builder.</h1>
+      <div class="prose">
+        <p>Hei — I'm Vera, a Media &amp; Interaction Design student at the University of Bergen. I care about products that are clear, human, and genuinely useful, and I like being involved the whole way through — from messy research to a working interface.</p>
+        <p>I move comfortably between the design and the build, which means the things I make tend to actually <em>work</em>, not just look good in a slide.</p>
+      </div>
+      <a class="btn-pill about-cv" href="/cv.pdf">Download CV <span class="arrow">↗</span></a>
     </div>
+
     <aside class="about-side" data-reveal style="--reveal-delay:140ms">
-      <span class="label">Skills</span>
-      <ul class="skills">{skills.map((s) => <li>{s}</li>)}</ul>
+      <div class="about-badge"><SpinBadge text="LET'S WORK TOGETHER ✦ SAY HEI ✦ " size={118} /></div>
+
+      <span class="label">Skills &amp; tools</span>
+      <ul class="skill-pills">{skills.map((s) => <li class="pill">{s}</li>)}</ul>
+
       <span class="label">Education</span>
-      <p class="muted">BA Media &amp; Interaction Design<br />University of Bergen</p>
+      <p class="muted edu">BA Media &amp; Interaction Design<br />University of Bergen</p>
+
+      <div class="note" aria-label="Currently">
+        <span class="note-tape" aria-hidden="true"></span>
+        <span class="note-head">Currently ✦</span>
+        <ul>{currently.map((c) => <li>{c}</li>)}</ul>
+      </div>
     </aside>
   </section>
 </BaseLayout>
 
 <style>
-  .about { padding-block: var(--s-5); display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-5); }
-  @media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
-  .cv-link { font-family: var(--font-serif); font-size: var(--fs-h3); display: inline-flex; align-items: center; gap: 0.4em; }
-  .cv-link .arrow { transition: transform var(--dur-2) var(--ease-out); }
-  .cv-link:hover .arrow { transform: translateX(4px); }
-  .skills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-4); }
-  .skills li { padding: var(--s-1) 0; border-bottom: 1px solid var(--c-line); }
+  .about { padding-block: var(--s-5); display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-5); align-items: start; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: var(--s-4); } }
+
+  .about-text h1 { margin-top: var(--s-3); max-width: 14ch; }
+  .about-text h1 em { font-style: italic; color: var(--c-pop); }
+  .about-text .prose { margin-top: var(--s-2); }
+  .about-text .prose em { font-style: italic; }
+  .about-cv { margin-top: var(--s-3); }
+
+  .about-side { display: flex; flex-direction: column; gap: var(--s-2); }
+  .about-badge { align-self: flex-start; margin-bottom: var(--s-2); }
+  .skill-pills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-3); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pills .pill { color: var(--c-ink); }
+  .edu { margin: var(--s-1) 0 var(--s-3); }
+
+  .note {
+    position: relative; align-self: flex-start;
+    margin-top: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-2);
+    background: color-mix(in srgb, var(--c-pop) 12%, var(--c-bg));
+    border: 1px solid color-mix(in srgb, var(--c-pop) 24%, var(--c-line));
+    border-radius: var(--r-sm);
+    transform: rotate(-2deg);
+    box-shadow: 0 14px 30px -22px rgba(36, 53, 255, 0.5);
+  }
+  .note-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(3deg);
+    width: 64px; height: 20px;
+    background: color-mix(in srgb, var(--c-pop) 18%, var(--c-bg));
+    border: 1px solid color-mix(in srgb, var(--c-pop) 22%, transparent);
+  }
+  .note-head { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); color: var(--c-pop); display: block; margin-bottom: var(--s-1); }
+  .note ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .note li { font-size: var(--fs-small); color: var(--c-ink); padding-left: 1.1em; position: relative; }
+  .note li::before { content: '✦'; position: absolute; left: 0; color: var(--c-pop); font-size: 0.7em; top: 0.2em; }
 </style>
