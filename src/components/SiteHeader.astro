@@ -1,0 +1,26 @@
+---
+const { pathname } = Astro.url;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+];
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+<header class="site-header container">
+  <a href="/" class="brand">Vera Canuto</a>
+  <nav>
+    {nav.map((n) => (
+      <a href={n.href} class:list={['nav-link', { active: isActive(n.href) }]}>{n.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header { display: flex; justify-content: space-between; align-items: baseline; padding-block: var(--s-3); }
+  .brand { font-family: var(--font-serif); font-size: 1.25rem; }
+  nav { display: flex; gap: var(--s-3); }
+  .nav-link { font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+  .nav-link.active { color: var(--c-ink); }
+</style>
