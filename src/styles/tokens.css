@@ -1,0 +1,29 @@
+:root {
+  /* Color — restrained editorial palette, flat */
+  --c-bg: #f4efe6;          /* warm paper */
+  --c-surface: #ffffff;
+  --c-ink: #1a1a17;         /* near-black text */
+  --c-muted: #5c564b;       /* secondary text */
+  --c-faint: #9a8f7d;       /* labels */
+  --c-line: #ddd5c7;        /* hairlines */
+  --c-accent: #b4502e;      /* terracotta accent, used sparingly */
+
+  /* Type */
+  --font-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans: 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 6vw, 4.5rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --lh-tight: 1.05;
+  --lh-body: 1.6;
+
+  /* Spacing scale */
+  --s-1: 0.5rem;  --s-2: 1rem;   --s-3: 1.5rem;
+  --s-4: 2.5rem;  --s-5: 4rem;   --s-6: 6rem;
+
+  /* Layout */
+  --maxw: 72rem;
+  --maxw-prose: 40rem;
+}
