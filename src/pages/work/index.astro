@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+
+const work = (await getCollection('work')).sort(
+  (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
+);
+---
+<BaseLayout title="Work — Vera Canuto" description="Selected design and interaction work by Vera Canuto.">
+  <section class="container">
+    <span class="label">All Projects</span>
+    <h1>Work</h1>
+    <div class="work-grid">
+      {work.map((entry) => <CaseStudyCard entry={entry} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section { padding-block: var(--s-5); }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+</style>
