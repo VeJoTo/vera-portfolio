@@ -23,5 +23,6 @@ const work = (await getCollection('work')).sort(
 
 <style>
   section { padding-block: var(--s-5); }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin-top: var(--s-4); }
+  @media (min-width: 640px) { .work-grid { grid-template-columns: 1fr 1fr; } }
 </style>

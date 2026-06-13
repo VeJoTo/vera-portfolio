@@ -68,6 +68,13 @@ const { title, description = 'Vera Tornes — Interaction & UX Designer based in
           { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
         );
         targets.forEach((el) => io.observe(el));
+        // Safety net: never let content stay hidden if observing fails for any reason.
+        window.setTimeout(() => {
+          document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 1.5) el.classList.add('is-visible');
+          });
+        }, 2000);
       }
 
       // Subtle accent cursor — desktop, fine pointer, motion-safe. Runs once.

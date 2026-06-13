@@ -13,7 +13,7 @@ const featured = (await getCollection('work'))
     <div class="hero-text">
       <span class="pill pill--pop hero-kicker" data-reveal>✦ Open to design roles</span>
       <h1 class="hero-title" data-reveal style="--reveal-delay:90ms">Interaction &amp; UX designer crafting <em>clear, human</em> products.</h1>
-      <p class="hero-intro muted" data-reveal style="--reveal-delay:180ms">Hei, I'm Vera — a Media &amp; Interaction Design student in Bergen who researches, designs, and builds digital things end to end.</p>
+      <p class="hero-intro muted" data-reveal style="--reveal-delay:180ms">Hei, I'm Vera — a Media &amp; Interaction Design graduate in Bergen who researches, designs, and builds digital things end to end.</p>
       <div class="hero-actions" data-reveal style="--reveal-delay:260ms">
         <a class="btn-pill" href="/work">See my work <span class="arrow">↗</span></a>
         <a class="hero-secondary link-draw" href="/about">More about me</a>
@@ -64,7 +64,8 @@ const featured = (await getCollection('work'))
   .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-3); }
   .section-label { display: block; margin: 0; }
   .work-count { font-family: var(--font-serif); font-style: italic; color: var(--c-muted); }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
+  @media (min-width: 640px) { .work-grid { grid-template-columns: 1fr 1fr; } }
   .see-all { margin-top: var(--s-4); font-family: var(--font-serif); font-size: var(--fs-h3); }
   .see-all-link { display: inline-flex; align-items: center; gap: 0.4em; }
   .see-all-link .arrow { transition: transform var(--dur-2) var(--ease-out); }
