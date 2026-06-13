@@ -1,0 +1,19 @@
+---
+// Tiny inline flower glyph (replaces the old ✦ stars). Sizes to ~1em of surrounding text.
+interface Props { class?: string; }
+const { class: klass = '' } = Astro.props;
+---
+<svg class:list={['flower-mark', klass]} viewBox="0 0 24 24" aria-hidden="true">
+  <g fill="var(--c-accent)">
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(0 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(72 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(144 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(216 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(288 12 12)" />
+  </g>
+  <circle cx="12" cy="12" r="2.8" fill="var(--c-pop)" />
+</svg>
+
+<style>
+  .flower-mark { width: 0.85em; height: 0.85em; display: inline-block; vertical-align: -0.1em; flex: none; }
+</style>

@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
 import SpinBadge from '../components/SpinBadge.astro';
 import Hydrangea from '../components/Hydrangea.astro';
+import FlowerMark from '../components/FlowerMark.astro';
 
 const featured = (await getCollection('work'))
   .filter((e) => e.data.featured)
@@ -12,7 +13,7 @@ const featured = (await getCollection('work'))
 <BaseLayout title="Vera Tornes · Interaction & UX Designer">
   <section class="hero container">
     <div class="hero-text">
-      <span class="pill pill--pop hero-kicker" data-reveal>✦ Open to design roles</span>
+      <span class="pill pill--pop hero-kicker" data-reveal><FlowerMark /> Open to design roles</span>
       <h1 class="hero-title" data-reveal style="--reveal-delay:90ms">Interaction &amp; UX designer crafting <em>clear, human</em> products.</h1>
       <p class="hero-intro muted" data-reveal style="--reveal-delay:180ms">Hei, I'm Vera, a Media &amp; Interaction Design graduate in Bergen who researches, designs, and builds digital things end to end.</p>
       <div class="hero-actions" data-reveal style="--reveal-delay:260ms">

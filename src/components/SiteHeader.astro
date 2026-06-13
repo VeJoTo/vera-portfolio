@@ -1,4 +1,5 @@
 ---
+import FlowerMark from './FlowerMark.astro';
 const { pathname } = Astro.url;
 const nav = [
   { href: '/', label: 'Home' },
@@ -9,7 +10,7 @@ const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 <header class="site-header container">
-  <a href="/" class="brand">Vera <em>Tornes</em><span class="brand-mark">✦</span></a>
+  <a href="/" class="brand">Vera <em>Tornes</em><FlowerMark class="brand-flower" /></a>
   <nav>
     {nav.map((n) => (
       <a href={n.href} class:list={['nav-pill', { active: isActive(n.href) }]}>{n.label}</a>

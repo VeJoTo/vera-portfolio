@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpinBadge from '../components/SpinBadge.astro';
 import Hydrangea from '../components/Hydrangea.astro';
+import FlowerMark from '../components/FlowerMark.astro';
 import portrait from '../assets/vera-portrait.jpg';
 const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro / React)', '3D / WebGL'];
 const currently = ['Fresh out of my BA, on the hunt for my first design role', 'Shaping design-system tooling at Everviz', 'Probably reorganising my Figma layers'];
@@ -10,7 +11,7 @@ const currently = ['Fresh out of my BA, on the hunt for my first design role', '
 <BaseLayout title="About · Vera Tornes" description="About Vera Tornes, Interaction & UX Designer in Bergen.">
   <section class="container about">
     <div class="about-text" data-reveal style="--reveal-delay:0ms">
-      <span class="pill pill--pop">✦ About me</span>
+      <span class="pill pill--pop"><FlowerMark /> About me</span>
       <h1>Designer, <em>researcher</em>, builder.</h1>
       <div class="prose">
         <p>Hei, I'm Vera, a freshly-graduated Media &amp; Interaction Designer from the University of Bergen. I care about products that are clear, human, and genuinely useful, and I like being involved the whole way through, from messy research to a working interface.</p>
@@ -24,7 +25,7 @@ const currently = ['Fresh out of my BA, on the hunt for my first design role', '
         <div class="portrait-frame">
           <Image src={portrait} alt="Portrait of Vera Tornes" widths={[340, 628]} sizes="(max-width: 760px) 100vw, 340px" />
         </div>
-        <span class="portrait-cap">That's me ✦</span>
+        <span class="portrait-cap">That's me <FlowerMark /></span>
       </div>
 
       <div class="about-badge"><SpinBadge text="LET'S WORK TOGETHER ✦ SAY HEI ✦ " size={104} /></div>
@@ -37,8 +38,8 @@ const currently = ['Fresh out of my BA, on the hunt for my first design role', '
 
       <div class="note" aria-label="Currently">
         <span class="note-tape" aria-hidden="true"></span>
-        <span class="note-head">Currently ✦</span>
-        <ul>{currently.map((c) => <li>{c}</li>)}</ul>
+        <span class="note-head">Currently <FlowerMark /></span>
+        <ul>{currently.map((c) => <li><FlowerMark class="note-bullet" />{c}</li>)}</ul>
       </div>
     </aside>
     <Hydrangea class="deco about-flower" size={155} />
@@ -87,6 +88,6 @@ const currently = ['Fresh out of my BA, on the hunt for my first design role', '
   }
   .note-head { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); color: var(--c-pop); display: block; margin-bottom: var(--s-1); }
   .note ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-  .note li { font-size: var(--fs-small); color: var(--c-ink); padding-left: 1.1em; position: relative; }
-  .note li::before { content: '✦'; position: absolute; left: 0; color: var(--c-pop); font-size: 0.7em; top: 0.2em; }
+  .note li { font-size: var(--fs-small); color: var(--c-ink); display: flex; gap: 0.45em; align-items: flex-start; }
+  .note-bullet { margin-top: 0.2em; }
 </style>

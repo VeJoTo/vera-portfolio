@@ -1,6 +1,6 @@
 ---
 interface Props { text?: string; size?: number; }
-const { text = 'AVAILABLE FOR WORK ✦ BERGEN, NO ✦ ', size = 130 } = Astro.props;
+const { text = 'AVAILABLE FOR WORK · BERGEN, NO · ', size = 130 } = Astro.props;
 const pathId = `spin-${text.length}-${size}`;
 ---
 <div class="spin-badge" style={`--size:${size}px`} aria-hidden="true">
