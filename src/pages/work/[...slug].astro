@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { title, role, year, summary, tags, cover, liveEmbed } = entry.data;
 const { Content } = await render(entry);
 ---
-<BaseLayout title={`${title} — Vera Canuto`} description={summary}>
+<BaseLayout title={`${title} — Vera Tornes`} description={summary}>
   <article>
     <header class="cs-header container">
       <span class="label" data-reveal style="--reveal-delay:0ms">{role} · {year}</span>
