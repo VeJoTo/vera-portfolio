@@ -27,8 +27,10 @@ const { Content } = await render(entry);
       <Image src={cover} alt={`${title} hero`} widths={[600, 1200, 1800]} sizes="100vw" />
     </div>
 
-    <div class="cs-body container prose">
-      <Content />
+    <div class="cs-body container">
+      <div class="prose">
+        <Content />
+      </div>
     </div>
 
     {liveEmbed && (

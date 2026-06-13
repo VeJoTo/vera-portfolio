@@ -4,13 +4,13 @@
   --c-surface: #ffffff;
   --c-ink: #1a1a17;         /* near-black text */
   --c-muted: #5c564b;       /* secondary text */
-  --c-faint: #9a8f7d;       /* labels */
+  --c-faint: #6f6655;       /* labels — darkened to meet WCAG AA (~4.9:1 on --c-bg) */
   --c-line: #ddd5c7;        /* hairlines */
   --c-accent: #b4502e;      /* terracotta accent, used sparingly */
 
-  /* Type */
-  --font-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-  --font-sans: 'Helvetica Neue', Arial, system-ui, sans-serif;
+  /* Type — distinctive editorial pairing (self-hosted via Fontsource) */
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --fs-display: clamp(2.5rem, 6vw, 4.5rem);
   --fs-h2: clamp(1.6rem, 3vw, 2.25rem);
   --fs-h3: 1.25rem;
