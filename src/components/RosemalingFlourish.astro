@@ -1,41 +1,50 @@
 ---
-// Rosemaling-inspired floral divider: a central bloom with two symmetric vines,
-// small blooms and leaves, in layered denim blues. Decorative.
+// Stylized Norwegian rosemaling-inspired flourish: symmetric C-scrolls, teardrop
+// petal clusters and a central bloom, in layered denim blues for depth. Decorative.
 interface Props { size?: number; class?: string; }
 const { size = 320, class: klass = '' } = Astro.props;
-// teardrop petal/leaf: tip at (0,0), bulb upward (~ -21)
-const drop = 'M0 0 C -4 -7 -4 -15 0 -21 C 4 -15 4 -7 0 0 Z';
-const ring = [0, 72, 144, 216, 288];
+// teardrop petal: tip at (0,0), rounded bulb upward (~ -23)
+const drop = 'M0 0 C -4.5 -8 -4.5 -17 0 -23 C 4.5 -17 4.5 -8 0 0 Z';
 const sides = [1, -1];
+const ring = [0, 72, 144, 216, 288];
 ---
-<svg class:list={['rosemaling', klass]} viewBox="0 -16 320 124" width={size} aria-hidden="true">
+<svg class:list={['rosemaling', klass]} viewBox="0 -18 300 108" width={size} aria-hidden="true">
   {sides.map((s) => (
-    <g transform={s === -1 ? 'translate(320 0) scale(-1 1)' : ''}>
-      <!-- vine sweeping out and curling up -->
-      <path class="rm-stem" d="M168 64 C 205 60 232 61 252 52 C 267 45 275 35 277 25" />
-      <!-- leaf resting on the vine -->
-      <path class="rm-leaf" d="M212 58 C 224 51 237 53 244 63 C 232 68 219 66 212 58 Z" />
-      <!-- small bloom at the curl -->
-      <g transform="translate(278 23)">
-        {ring.map((r) => <path class="rm-petal-lite" d={drop} transform={`rotate(${r}) scale(0.7)`} />)}
-        <circle class="rm-dot" cx="0" cy="0" r="2.3" />
+    <g transform={s === -1 ? 'translate(300 0) scale(-1 1)' : ''}>
+      <!-- main C-scroll stem -->
+      <path class="rm-stem" d="M150 52 C 184 36 214 38 232 52 C 246 63 247 77 236 80 C 228 82 223 75 227 69" />
+      <!-- upper branch -->
+      <path class="rm-stem" d="M150 50 C 176 44 192 30 197 15" />
+      <!-- bloom at branch tip -->
+      <g transform="translate(197 14)">
+        <path class="rm-petal-lite" d={drop} transform="rotate(-40) scale(0.9)" />
+        <path class="rm-petal-lite" d={drop} transform="rotate(-12) scale(1)" />
+        <path class="rm-petal" d={drop} transform="rotate(14) scale(0.82)" />
+        <circle class="rm-dot" cx="0" cy="-3" r="2.3" />
       </g>
+      <!-- petal pair along the stem -->
+      <g transform="translate(212 41)">
+        <path class="rm-petal" d={drop} transform="rotate(46) scale(0.78)" />
+        <path class="rm-petal-lite" d={drop} transform="rotate(70) scale(0.66)" />
+      </g>
+      <!-- leaf near the base -->
+      <path class="rm-leaf" d="M152 55 C 167 51 179 55 185 65 C 172 68 160 64 152 55 Z" />
     </g>
   ))}
 
-  <!-- central layered bloom -->
-  <g transform="translate(160 60)">
-    {ring.map((r) => <path class="rm-petal-lite" d={drop} transform={`rotate(${r}) scale(1.2)`} />)}
-    {ring.map((r) => <path class="rm-petal" d={drop} transform={`rotate(${r + 36}) scale(0.74)`} />)}
-    <circle class="rm-dot" cx="0" cy="0" r="3" />
+  <!-- central bloom -->
+  <g transform="translate(150 43)">
+    {ring.map((r) => <path class="rm-petal-lite" d={drop} transform={`rotate(${r}) scale(1.28)`} />)}
+    {ring.map((r) => <path class="rm-petal" d={drop} transform={`rotate(${r + 36}) scale(0.82)`} />)}
+    <circle class="rm-dot" cx="0" cy="0" r="3.4" />
   </g>
 </svg>
 
 <style>
   .rosemaling { display: block; height: auto; max-width: 100%; overflow: visible; }
-  .rm-stem { fill: none; stroke: color-mix(in srgb, var(--c-pop) 80%, var(--c-ink)); stroke-width: 2; stroke-linecap: round; }
+  .rm-stem { fill: none; stroke: color-mix(in srgb, var(--c-pop) 80%, var(--c-ink)); stroke-width: 2.4; stroke-linecap: round; }
   .rm-petal { fill: var(--c-pop); }
-  .rm-petal-lite { fill: color-mix(in srgb, var(--c-pop) 48%, var(--c-bg)); }
-  .rm-leaf { fill: color-mix(in srgb, var(--c-pop) 68%, var(--c-ink)); }
-  .rm-dot { fill: color-mix(in srgb, var(--c-bg) 70%, var(--c-pop)); }
+  .rm-petal-lite { fill: color-mix(in srgb, var(--c-pop) 50%, var(--c-bg)); }
+  .rm-leaf { fill: color-mix(in srgb, var(--c-pop) 70%, var(--c-ink)); }
+  .rm-dot { fill: color-mix(in srgb, var(--c-bg) 72%, var(--c-pop)); }
 </style>
