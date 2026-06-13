@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SpinBadge from '../components/SpinBadge.astro';
+import Hydrangea from '../components/Hydrangea.astro';
 import portrait from '../assets/vera-portrait.jpg';
 const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro / React)', '3D / WebGL'];
 const currently = ['Fresh out of my BA, on the hunt for my first design role', 'Shaping design-system tooling at Everviz', 'Probably reorganising my Figma layers'];
@@ -40,12 +41,15 @@ const currently = ['Fresh out of my BA, on the hunt for my first design role', '
         <ul>{currently.map((c) => <li>{c}</li>)}</ul>
       </div>
     </aside>
+    <Hydrangea class="deco about-flower" size={155} />
   </section>
 </BaseLayout>
 
 <style>
-  .about { padding-block: var(--s-5); display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-5); align-items: start; }
+  .about { position: relative; padding-block: var(--s-5); display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-5); align-items: start; }
   @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: var(--s-4); } }
+  .about-flower { position: absolute; left: 0.5rem; bottom: var(--s-5); transform: rotate(7deg); pointer-events: none; }
+  @media (max-width: 760px) { .about-flower { display: none; } }
 
   .about-text h1 { margin-top: var(--s-3); max-width: 14ch; }
   .about-text h1 em { font-style: italic; color: var(--c-pop); }

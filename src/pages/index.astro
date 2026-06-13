@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
 import SpinBadge from '../components/SpinBadge.astro';
+import Hydrangea from '../components/Hydrangea.astro';
 
 const featured = (await getCollection('work'))
   .filter((e) => e.data.featured)
@@ -22,6 +23,7 @@ const featured = (await getCollection('work'))
     <div class="hero-badge" data-reveal style="--reveal-delay:220ms">
       <SpinBadge />
     </div>
+    <Hydrangea class="deco hero-flower" size={150} />
   </section>
 
   <section class="container work-section">
@@ -44,10 +46,13 @@ const featured = (await getCollection('work'))
 
 <style>
   .hero {
+    position: relative;
     padding-block: var(--s-5) var(--s-6);
     display: grid; grid-template-columns: 1fr auto; gap: var(--s-4);
     align-items: start;
   }
+  .hero-flower { position: absolute; right: 1.5rem; bottom: 0.5rem; transform: rotate(-8deg); pointer-events: none; }
+  @media (max-width: 820px) { .hero-flower { display: none; } }
   .hero-kicker { margin-bottom: var(--s-3); }
   .hero-title { font-size: clamp(2.6rem, 6.5vw, 5rem); max-width: 15ch; }
   .hero-title em { font-style: italic; color: var(--c-pop); }
