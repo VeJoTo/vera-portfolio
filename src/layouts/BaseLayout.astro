@@ -85,18 +85,25 @@ const { title, description = 'Vera Tornes · Interaction & UX Designer based in 
         const dot = document.querySelector('.cursor-accent');
         if (!dot) return;
         window.__cursorInit = true;
-        let tx = -100, ty = -100, cx = -100, cy = -100, active = false;
+        let tx = -100, ty = -100, cx = -100, cy = -100, snapped = false;
         window.addEventListener('pointermove', (e) => {
           tx = e.clientX; ty = e.clientY;
-          if (!active) { active = true; cx = tx; cy = ty; dot.classList.add('is-active'); }
-        });
+          if (!snapped) { cx = tx; cy = ty; snapped = true; } // appear at the pointer, no fly-in
+          dot.classList.add('is-active');
+        }, { passive: true });
         window.addEventListener('pointerover', (e) => {
           const interactive = e.target && e.target.closest && e.target.closest('a, button');
           dot.classList.toggle('is-hovering', !!interactive);
-        });
+        }, { passive: true });
+        // Hide when the pointer leaves the window; bring it back when it returns.
         document.addEventListener('mouseleave', () => dot.classList.remove('is-active'));
+        document.addEventListener('mouseenter', () => dot.classList.add('is-active'));
+        window.addEventListener('blur', () => dot.classList.remove('is-active'));
         const loop = () => {
-          cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+          // Higher factor = tighter follow. Snap the last pixel to avoid endless micro-drift.
+          cx += (tx - cx) * 0.28; cy += (ty - cy) * 0.28;
+          if (Math.abs(tx - cx) < 0.1) cx = tx;
+          if (Math.abs(ty - cy) < 0.1) cy = ty;
           dot.style.setProperty('--cx', cx + 'px');
           dot.style.setProperty('--cy', cy + 'px');
           requestAnimationFrame(loop);
