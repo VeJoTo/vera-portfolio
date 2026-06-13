@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+
+const featured = (await getCollection('work'))
+  .filter((e) => e.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Vera Canuto — Interaction & UX Designer">
+  <section class="hero container">
+    <span class="label">Selected Work</span>
+    <h1>Interaction &amp; UX&nbsp;Designer crafting clear, human products.</h1>
+    <p class="prose muted">I'm Vera — a Media &amp; Interaction Design student at the University of Bergen. I research, design, and build digital experiences end to end.</p>
+  </section>
+
+  <section class="container">
+    <div class="work-grid">
+      {featured.map((entry) => <CaseStudyCard entry={entry} />)}
+    </div>
+    <p class="see-all"><a href="/work">See all work →</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--s-6) var(--s-5); }
+  .hero h1 { max-width: 18ch; }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
+  .see-all { margin-top: var(--s-4); font-family: var(--font-serif); font-size: var(--fs-h3); }
+</style>

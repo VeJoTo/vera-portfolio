@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, role, year, summary, tags, cover, liveEmbed } = entry.data;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${title} — Vera Canuto`} description={summary}>
+  <article>
+    <header class="cs-header container">
+      <span class="label">{role} · {year}</span>
+      <h1>{title}</h1>
+      <p class="prose muted summary">{summary}</p>
+      {tags.length > 0 && (
+        <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+      )}
+    </header>
+
+    <div class="cs-cover container">
+      <Image src={cover} alt={`${title} hero`} widths={[600, 1200, 1800]} sizes="100vw" />
+    </div>
+
+    <div class="cs-body container prose">
+      <Content />
+    </div>
+
+    {liveEmbed && (
+      <div class="cs-embed container">
+        <span class="label">Live Demo</span>
+        <div class="embed-frame">
+          <iframe src={liveEmbed} title={`${title} live demo`} loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .cs-header { padding-block: var(--s-5) var(--s-3); }
+  .summary { margin-top: var(--s-2); font-size: var(--fs-h3); }
+  .tags { list-style: none; display: flex; gap: var(--s-1); flex-wrap: wrap; padding: 0; margin-top: var(--s-3); }
+  .tags li { font-size: var(--fs-small); border: 1px solid var(--c-line); padding: 0.2em 0.7em; border-radius: 999px; color: var(--c-muted); }
+  .cs-cover { margin-block: var(--s-3) var(--s-5); }
+  .cs-body :global(h2) { margin-top: var(--s-5); }
+  .cs-body :global(img) { margin-block: var(--s-3); border: 1px solid var(--c-line); }
+  .cs-embed { margin-top: var(--s-5); }
+  .embed-frame { aspect-ratio: 16 / 9; margin-top: var(--s-2); border: 1px solid var(--c-line); }
+  .embed-frame iframe { width: 100%; height: 100%; border: 0; }
+</style>

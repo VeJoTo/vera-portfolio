@@ -1,0 +1,24 @@
+---
+const email = 'vera@canuto.no';
+const links = [
+  { href: `mailto:${email}`, label: email },
+  { href: 'https://www.linkedin.com/', label: 'LinkedIn' },
+  { href: 'https://github.com/VeJoTo', label: 'GitHub' },
+];
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-cta">Let's work together.</p>
+    <nav class="footer-links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--c-line); margin-top: var(--s-6); padding-block: var(--s-4); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+  .footer-cta { font-family: var(--font-serif); font-size: var(--fs-h3); margin: 0; }
+  .footer-links { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+  .footer-links a { color: var(--c-muted); font-size: var(--fs-small); }
+</style>
