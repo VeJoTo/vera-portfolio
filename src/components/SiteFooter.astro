@@ -13,6 +13,7 @@ const links = [
       <p class="footer-cta">Let's make something<br />people <em>actually enjoy</em> using. <FlowerMark tone="light" /></p>
       <a class="footer-mail" href={`mailto:${email}`} aria-label={`Email ${email}`}>
         <span class="circle-arrow footer-arrow">↗</span>
+        <span class="footer-mail-label">Contact</span>
       </a>
     </div>
     <div class="footer-meta">
@@ -30,6 +31,8 @@ const links = [
   .footer-cta { font-family: var(--font-serif); font-size: var(--fs-h2); line-height: 1.1; margin: 0; }
   .footer-cta em { font-style: italic; }
   .footer-arrow { width: 3.5rem; height: 3.5rem; border-color: var(--c-on-pop); color: var(--c-on-pop); font-size: 1.4rem; }
+  .footer-mail { display: inline-flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+  .footer-mail-label { font-family: var(--font-sans); font-size: var(--fs-small); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-on-pop); }
   .footer-mail:hover { text-decoration: none; }
   .footer-mail:hover .footer-arrow { background: var(--c-on-pop); color: var(--c-pop); transform: translate(3px, -3px); }
   .footer-meta {

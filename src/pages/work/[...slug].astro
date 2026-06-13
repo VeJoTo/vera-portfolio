@@ -59,7 +59,7 @@ const hasNext = next && next.id !== entry.id;
           <span class="label">Next project</span>
           <span class="cs-next-row">
             <span class="cs-next-title">{next.data.title}</span>
-            <span class="circle-arrow cs-next-arrow" aria-hidden="true">↗</span>
+            <span class="circle-arrow cs-next-arrow" aria-hidden="true">→</span>
           </span>
         </a>
       </nav>
@@ -113,5 +113,5 @@ const hasNext = next && next.id !== entry.id;
   .cs-next-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-1); }
   .cs-next-title { font-family: var(--font-serif); font-size: var(--fs-h2); transition: color var(--dur-1) var(--ease-out); }
   .cs-next-link:hover .cs-next-title { color: var(--c-pop); }
-  .cs-next-link:hover .cs-next-arrow { background: var(--c-pop); border-color: var(--c-pop); color: var(--c-on-pop); transform: translate(3px, -3px); }
+  .cs-next-link:hover .cs-next-arrow { background: var(--c-pop); border-color: var(--c-pop); color: var(--c-on-pop); transform: translateX(4px); }
 </style>
