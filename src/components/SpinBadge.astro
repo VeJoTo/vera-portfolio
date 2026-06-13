@@ -10,7 +10,18 @@ const pathId = `spin-${text.length}-${size}`;
     </defs>
     <text class="spin-badge__text"><textPath href={`#${pathId}`} startOffset="0">{text}</textPath></text>
   </svg>
-  <span class="spin-badge__center">↗</span>
+  <span class="spin-badge__center">
+    <svg class="spin-badge__flower" viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="var(--c-accent)">
+        <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(0 12 12)" />
+        <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(72 12 12)" />
+        <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(144 12 12)" />
+        <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(216 12 12)" />
+        <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(288 12 12)" />
+      </g>
+      <circle cx="12" cy="12" r="2.8" fill="var(--c-pop)" />
+    </svg>
+  </span>
 </div>
 
 <style>
@@ -22,7 +33,7 @@ const pathId = `spin-${text.length}-${size}`;
   }
   .spin-badge__center {
     position: absolute; inset: 0; display: grid; place-items: center;
-    font-size: 1.5rem; color: var(--c-pop);
   }
+  .spin-badge__flower { width: 1.9rem; height: 1.9rem; display: block; }
   @keyframes badge-spin { to { transform: rotate(360deg); } }
 </style>
