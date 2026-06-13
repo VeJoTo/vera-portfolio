@@ -18,7 +18,7 @@ const { title, role, year, summary, tags, cover, liveEmbed } = entry.data;
 const { Content } = await render(entry);
 const hasNext = next && next.id !== entry.id;
 ---
-<BaseLayout title={`${title} — Vera Tornes`} description={summary}>
+<BaseLayout title={`${title} · Vera Tornes`} description={summary}>
   <article>
     <header class="cs-header container">
       <a class="cs-back pill" href="/work"><span class="cs-back-arrow">←</span> All work</a>
