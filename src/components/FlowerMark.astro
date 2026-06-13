@@ -1,0 +1,24 @@
+---
+// Tiny inline flower glyph (the brand flower; replaces the old stars). Sizes to ~1em of text.
+// tone: 'blue' for light backgrounds (clay petals, denim center); 'light' for the denim block (cream petals, clay center).
+interface Props { class?: string; tone?: 'blue' | 'light'; }
+const { class: klass = '', tone = 'blue' } = Astro.props;
+---
+<svg class:list={['flower-mark', `fm-${tone}`, klass]} viewBox="0 0 24 24" aria-hidden="true">
+  <g class="fm-petals">
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(0 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(72 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(144 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(216 12 12)" />
+    <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(288 12 12)" />
+  </g>
+  <circle class="fm-center" cx="12" cy="12" r="2.8" />
+</svg>
+
+<style>
+  .flower-mark { width: 0.85em; height: 0.85em; display: inline-block; vertical-align: -0.1em; flex: none; }
+  .fm-blue .fm-petals { fill: var(--c-accent); }
+  .fm-blue .fm-center { fill: var(--c-pop); }
+  .fm-light .fm-petals { fill: var(--c-on-pop); }
+  .fm-light .fm-center { fill: var(--c-accent); }
+</style>

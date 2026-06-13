@@ -7,17 +7,22 @@ const work = (await getCollection('work')).sort(
   (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
 );
 ---
-<BaseLayout title="Work — Vera Canuto" description="Selected design and interaction work by Vera Canuto.">
+<BaseLayout title="Work · Vera Tornes" description="Selected design and interaction work by Vera Tornes.">
   <section class="container">
-    <span class="label">All Projects</span>
-    <h1>Work</h1>
+    <span class="label" data-reveal style="--reveal-delay:0ms">All Projects</span>
+    <h1 data-reveal style="--reveal-delay:80ms">Work</h1>
     <div class="work-grid">
-      {work.map((entry) => <CaseStudyCard entry={entry} />)}
+      {work.map((entry, i) => (
+        <div class="reveal-item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <CaseStudyCard entry={entry} index={i} />
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
 <style>
   section { padding-block: var(--s-5); }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin-top: var(--s-4); }
+  @media (min-width: 640px) { .work-grid { grid-template-columns: 1fr 1fr; } }
 </style>

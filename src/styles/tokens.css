@@ -6,7 +6,9 @@
   --c-muted: #5c564b;       /* secondary text */
   --c-faint: #6f6655;       /* labels — darkened to meet WCAG AA (~4.9:1 on --c-bg) */
   --c-line: #ddd5c7;        /* hairlines */
-  --c-accent: #b4502e;      /* terracotta accent, used sparingly */
+  --c-accent: #b4502e;      /* terracotta/clay — secondary warm accent */
+  --c-pop: #2f5575;         /* muted denim blue — the signature pop, used boldly */
+  --c-on-pop: #f4efe6;      /* cream text on cobalt blocks */
 
   /* Type — distinctive editorial pairing (self-hosted via Fontsource) */
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -26,4 +28,16 @@
   /* Layout */
   --maxw: 72rem;
   --maxw-prose: 40rem;
+
+  /* Shape — pills & friendly rounding */
+  --r-pill: 999px;
+  --r-card: 16px;
+  --r-sm: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 640ms;
 }

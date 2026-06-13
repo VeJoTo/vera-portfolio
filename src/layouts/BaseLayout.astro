@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
@@ -9,7 +10,7 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Vera Canuto — Interaction & UX Designer based in Bergen.' } = Astro.props;
+const { title, description = 'Vera Tornes · Interaction & UX Designer based in Bergen.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,6 +23,8 @@ const { title, description = 'Vera Canuto — Interaction & UX Designer based in
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" />
+    <ClientRouter />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <SiteHeader />
@@ -29,5 +32,89 @@ const { title, description = 'Vera Canuto — Interaction & UX Designer based in
       <slot />
     </main>
     <SiteFooter />
+    <div class="cursor-accent" aria-hidden="true" transition:persist="cursor-accent">
+      <svg class="cursor-flower" viewBox="0 0 24 24">
+        <g fill="var(--c-accent)">
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(0 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(72 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(144 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(216 12 12)" />
+          <ellipse cx="12" cy="6" rx="3.1" ry="5.4" transform="rotate(288 12 12)" />
+        </g>
+        <circle cx="12" cy="12" r="2.8" fill="var(--c-pop)" />
+      </svg>
+    </div>
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function initReveals() {
+        if (reduceMotion.matches) return;
+        const targets = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+        if (!targets.length) return;
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+        );
+        targets.forEach((el) => io.observe(el));
+        // Safety net: never let content stay hidden if observing fails for any reason.
+        window.setTimeout(() => {
+          document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 1.5) el.classList.add('is-visible');
+          });
+        }, 2000);
+      }
+
+      // Subtle accent cursor — desktop, fine pointer, motion-safe. Runs once.
+      function initCursor() {
+        if (window.__cursorInit) return;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        if (!finePointer.matches || reduceMotion.matches) return;
+        const dot = document.querySelector('.cursor-accent');
+        if (!dot) return;
+        window.__cursorInit = true;
+        let tx = -100, ty = -100, cx = -100, cy = -100, snapped = false;
+        window.addEventListener('pointermove', (e) => {
+          tx = e.clientX; ty = e.clientY;
+          if (!snapped) { cx = tx; cy = ty; snapped = true; } // appear at the pointer, no fly-in
+          dot.classList.add('is-active');
+        }, { passive: true });
+        window.addEventListener('pointerover', (e) => {
+          const interactive = e.target && e.target.closest && e.target.closest('a, button');
+          dot.classList.toggle('is-hovering', !!interactive);
+        }, { passive: true });
+        // Hide when the pointer leaves the window; bring it back when it returns.
+        document.addEventListener('mouseleave', () => dot.classList.remove('is-active'));
+        document.addEventListener('mouseenter', () => dot.classList.add('is-active'));
+        window.addEventListener('blur', () => dot.classList.remove('is-active'));
+        const loop = () => {
+          // Higher factor = tighter follow. Snap the last pixel to avoid endless micro-drift.
+          cx += (tx - cx) * 0.28; cy += (ty - cy) * 0.28;
+          if (Math.abs(tx - cx) < 0.1) cx = tx;
+          if (Math.abs(ty - cy) < 0.1) cy = ty;
+          dot.style.setProperty('--cx', cx + 'px');
+          dot.style.setProperty('--cy', cy + 'px');
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+
+      function init() { initReveals(); initCursor(); }
+      document.addEventListener('DOMContentLoaded', init);
+      document.addEventListener('astro:page-load', init);
+      init();
+    </script>
   </body>
 </html>

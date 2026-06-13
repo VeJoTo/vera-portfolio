@@ -1,29 +1,93 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro/React)', '3D / WebGL'];
+import SpinBadge from '../components/SpinBadge.astro';
+import Hydrangea from '../components/Hydrangea.astro';
+import FlowerMark from '../components/FlowerMark.astro';
+import portrait from '../assets/vera-portrait.jpg';
+const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping', 'Front-end (Astro / React)', '3D / WebGL'];
+const currently = ['Fresh out of my BA, on the hunt for my first design role', 'Shaping design-system tooling at Everviz', 'Probably reorganising my Figma layers'];
 ---
-<BaseLayout title="About — Vera Canuto" description="About Vera Canuto, Interaction & UX Designer in Bergen.">
+<BaseLayout title="About · Vera Tornes" description="About Vera Tornes, Interaction & UX Designer in Bergen.">
   <section class="container about">
-    <div class="about-text prose">
-      <span class="label">About</span>
-      <h1>Designer, researcher, builder.</h1>
-      <p>I'm Vera Canuto, a Media &amp; Interaction Design student at the University of Bergen. I care about products that are clear, human, and genuinely useful — and I like being involved from research through to a working interface.</p>
-      <p>Recently I've been building an interactive 3D gallery for my bachelor thesis and shaping design-system tooling at Everviz.</p>
-      <p><a class="cv-link" href="/cv.pdf">Download CV (PDF) →</a></p>
+    <div class="about-text" data-reveal style="--reveal-delay:0ms">
+      <span class="pill pill--pop"><FlowerMark /> About me</span>
+      <h1>Designer, <em>researcher</em>, builder.</h1>
+      <div class="prose">
+        <p>Hei, I'm Vera, a freshly-graduated Media &amp; Interaction Designer from the University of Bergen. I care about products that are clear, human, and genuinely useful, and I like being involved the whole way through, from messy research to a working interface.</p>
+        <p>I move comfortably between the design and the build, which means the things I make tend to actually <em>work</em>, not just look good in a slide.</p>
+      </div>
+      <a class="btn-pill about-cv" href="/cv.pdf">Download CV <span class="arrow">↗</span></a>
     </div>
-    <aside class="about-side">
-      <span class="label">Skills</span>
-      <ul class="skills">{skills.map((s) => <li>{s}</li>)}</ul>
+
+    <aside class="about-side" data-reveal style="--reveal-delay:140ms">
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <Image src={portrait} alt="Portrait of Vera Tornes" widths={[340, 628]} sizes="(max-width: 760px) 100vw, 340px" />
+        </div>
+        <span class="portrait-cap">That's me <FlowerMark /></span>
+      </div>
+
+      <div class="about-badge"><SpinBadge text="LET'S WORK TOGETHER · SAY HEI · " size={104} /></div>
+
+      <span class="label">Skills &amp; tools</span>
+      <ul class="skill-pills">{skills.map((s) => <li class="pill">{s}</li>)}</ul>
+
       <span class="label">Education</span>
-      <p class="muted">BA Media &amp; Interaction Design<br />University of Bergen</p>
+      <p class="muted edu">BA Media &amp; Interaction Design<br />University of Bergen · 2026</p>
+
+      <div class="note" aria-label="Currently">
+        <span class="note-tape" aria-hidden="true"></span>
+        <span class="note-head">Currently <FlowerMark /></span>
+        <ul>{currently.map((c) => <li><FlowerMark class="note-bullet" />{c}</li>)}</ul>
+      </div>
     </aside>
+    <Hydrangea class="deco about-flower" size={155} />
   </section>
 </BaseLayout>
 
 <style>
-  .about { padding-block: var(--s-5); display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-5); }
-  @media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
-  .cv-link { font-family: var(--font-serif); font-size: var(--fs-h3); }
-  .skills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-4); }
-  .skills li { padding: var(--s-1) 0; border-bottom: 1px solid var(--c-line); }
+  .about { position: relative; padding-block: var(--s-5); display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-5); align-items: start; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: var(--s-4); } }
+  .about-flower { position: absolute; left: 0.5rem; bottom: var(--s-5); transform: rotate(7deg); pointer-events: none; }
+  @media (max-width: 760px) { .about-flower { display: none; } }
+
+  .about-text h1 { margin-top: var(--s-3); max-width: 14ch; }
+  .about-text h1 em { font-style: italic; color: var(--c-pop); }
+  .about-text .prose { margin-top: var(--s-2); }
+  .about-text .prose em { font-style: italic; }
+  .about-cv { margin-top: var(--s-3); }
+
+  .about-side { display: flex; flex-direction: column; gap: var(--s-2); }
+  .portrait-wrap { margin-bottom: var(--s-2); }
+  .portrait-frame {
+    border-radius: var(--r-card); overflow: clip;
+    border: 1px solid var(--c-line); background: var(--c-bg);
+  }
+  .portrait-frame :global(img) { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+  .portrait-cap { display: block; margin-top: var(--s-1); font-family: var(--font-serif); font-style: italic; color: var(--c-muted); font-size: var(--fs-small); }
+  .about-badge { align-self: flex-start; margin-bottom: var(--s-2); }
+  .skill-pills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-3); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pills .pill { color: var(--c-ink); }
+  .edu { margin: var(--s-1) 0 var(--s-3); }
+
+  .note {
+    position: relative; align-self: flex-start;
+    margin-top: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-2);
+    background: color-mix(in srgb, var(--c-pop) 12%, var(--c-bg));
+    border: 1px solid color-mix(in srgb, var(--c-pop) 24%, var(--c-line));
+    border-radius: var(--r-sm);
+    transform: rotate(-2deg);
+    box-shadow: 0 14px 30px -22px rgba(36, 53, 255, 0.5);
+  }
+  .note-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(3deg);
+    width: 64px; height: 20px;
+    background: color-mix(in srgb, var(--c-pop) 18%, var(--c-bg));
+    border: 1px solid color-mix(in srgb, var(--c-pop) 22%, transparent);
+  }
+  .note-head { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-h3); color: var(--c-pop); display: block; margin-bottom: var(--s-1); }
+  .note ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .note li { font-size: var(--fs-small); color: var(--c-ink); display: flex; gap: 0.45em; align-items: flex-start; }
+  .note-bullet { margin-top: 0.2em; }
 </style>

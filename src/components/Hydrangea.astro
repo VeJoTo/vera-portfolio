@@ -1,0 +1,57 @@
+---
+// Decorative pressed-hydrangea sprig (tonal denim, flat — cyanotype botanical feel).
+interface Props { size?: number; class?: string; tone?: 'blue' | 'light'; }
+const { size = 130, class: klass = '', tone = 'blue' } = Astro.props;
+// Floret cluster layout (rounded bunch). lite = paler petals for depth.
+const florets = [
+  { x: 60, y: 30, s: 1.0, lite: false },
+  { x: 43, y: 37, s: 0.9, lite: true },
+  { x: 77, y: 38, s: 0.92, lite: false },
+  { x: 33, y: 51, s: 0.82, lite: true },
+  { x: 60, y: 50, s: 1.05, lite: false },
+  { x: 87, y: 52, s: 0.85, lite: true },
+  { x: 47, y: 64, s: 0.95, lite: false },
+  { x: 73, y: 64, s: 0.9, lite: true },
+  { x: 60, y: 73, s: 0.78, lite: false },
+  { x: 28, y: 40, s: 0.66, lite: true },
+  { x: 92, y: 42, s: 0.68, lite: false },
+];
+const petalRot = [0, 90, 180, 270];
+---
+<svg
+  class:list={['hydrangea', `tone-${tone}`, klass]}
+  viewBox="0 0 120 150"
+  width={size}
+  height={size * 1.25}
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- stem + leaves -->
+  <path class="stem" d="M60 78 C 58 100, 56 120, 54 146" fill="none" stroke-width="2.4" stroke-linecap="round" />
+  <path class="leaf" d="M57 104 C 40 98, 30 104, 24 116 C 38 120, 50 116, 57 104 Z" />
+  <path class="leaf" d="M56 120 C 72 113, 84 118, 90 130 C 75 135, 62 131, 56 120 Z" />
+
+  <!-- florets -->
+  {florets.map((f) => (
+    <g class:list={['floret', { lite: f.lite }]} transform={`translate(${f.x} ${f.y}) scale(${f.s})`}>
+      {petalRot.map((r) => <ellipse class="petal" cx="0" cy="-6" rx="4.3" ry="6.1" transform={`rotate(${r})`} />)}
+      <circle class="cn" cx="0" cy="0" r="1.5" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .hydrangea { display: block; }
+  /* Blue (default) — on cream/light backgrounds */
+  .tone-blue .petal { fill: var(--c-pop); }
+  .tone-blue .floret.lite .petal { fill: color-mix(in srgb, var(--c-pop) 48%, var(--c-bg)); }
+  .tone-blue .cn { fill: color-mix(in srgb, var(--c-bg) 78%, var(--c-pop)); }
+  .tone-blue .leaf { fill: color-mix(in srgb, var(--c-pop) 72%, var(--c-ink)); }
+  .tone-blue .stem { stroke: color-mix(in srgb, var(--c-pop) 72%, var(--c-ink)); }
+  /* Light — for placing on the denim footer block */
+  .tone-light .petal { fill: color-mix(in srgb, var(--c-on-pop) 78%, var(--c-pop)); }
+  .tone-light .floret.lite .petal { fill: color-mix(in srgb, var(--c-on-pop) 45%, var(--c-pop)); }
+  .tone-light .cn { fill: var(--c-on-pop); }
+  .tone-light .leaf { fill: color-mix(in srgb, var(--c-on-pop) 35%, var(--c-pop)); }
+  .tone-light .stem { stroke: color-mix(in srgb, var(--c-on-pop) 35%, var(--c-pop)); }
+</style>

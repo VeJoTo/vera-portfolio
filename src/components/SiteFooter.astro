@@ -1,24 +1,46 @@
 ---
+import FlowerMark from './FlowerMark.astro';
 const email = 'vera@canuto.no';
 const links = [
   { href: `mailto:${email}`, label: email },
-  { href: 'https://www.linkedin.com/', label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/in/vera-tornes-a713b6263/', label: 'LinkedIn' },
   { href: 'https://github.com/VeJoTo', label: 'GitHub' },
 ];
 ---
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-cta">Let's work together.</p>
-    <nav class="footer-links">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    </nav>
+    <div class="footer-cta-row">
+      <p class="footer-cta">Let's make something<br />people <em>actually enjoy</em> using. <FlowerMark tone="light" /></p>
+      <a class="footer-mail" href={`mailto:${email}`} aria-label={`Email ${email}`}>
+        <span class="circle-arrow footer-arrow">↗</span>
+        <span class="footer-mail-label">Contact</span>
+      </a>
+    </div>
+    <div class="footer-meta">
+      <nav class="footer-links">
+        {links.map((l) => <a class="link-draw" href={l.href}>{l.label}</a>)}
+      </nav>
+      <span class="footer-sign">Vera Tornes · Bergen, Norway</span>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--c-line); margin-top: var(--s-6); padding-block: var(--s-4); }
-  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
-  .footer-cta { font-family: var(--font-serif); font-size: var(--fs-h3); margin: 0; }
+  .site-footer { background: var(--c-pop); color: var(--c-on-pop); margin-top: var(--s-6); padding-block: var(--s-6) var(--s-4); }
+  .footer-cta-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-3); flex-wrap: wrap; }
+  .footer-cta { font-family: var(--font-serif); font-size: var(--fs-h2); line-height: 1.1; margin: 0; }
+  .footer-cta em { font-style: italic; }
+  .footer-arrow { width: 3.5rem; height: 3.5rem; border-color: var(--c-on-pop); color: var(--c-on-pop); font-size: 1.4rem; }
+  .footer-mail { display: inline-flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+  .footer-mail-label { font-family: var(--font-sans); font-size: var(--fs-small); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-on-pop); }
+  .footer-mail:hover { text-decoration: none; }
+  .footer-mail:hover .footer-arrow { background: var(--c-on-pop); color: var(--c-pop); transform: translate(3px, -3px); }
+  .footer-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-2);
+    flex-wrap: wrap; margin-top: var(--s-5);
+    padding-top: var(--s-3); border-top: 1px solid color-mix(in srgb, var(--c-on-pop) 35%, transparent);
+  }
   .footer-links { display: flex; gap: var(--s-3); flex-wrap: wrap; }
-  .footer-links a { color: var(--c-muted); font-size: var(--fs-small); }
+  .footer-links a { color: var(--c-on-pop); font-size: var(--fs-small); }
+  .footer-sign { font-size: var(--fs-small); color: color-mix(in srgb, var(--c-on-pop) 75%, transparent); }
 </style>

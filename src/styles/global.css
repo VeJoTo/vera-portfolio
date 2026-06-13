@@ -1,7 +1,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--c-bg);
@@ -37,3 +37,97 @@ img { max-width: 100%; height: auto; display: block; }
 .prose { max-width: var(--maxw-prose); }
 .label { font-family: var(--font-sans); font-size: var(--fs-small); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-faint); }
 .muted { color: var(--c-muted); }
+
+/* Pills, buttons & the arrow motif (shared personality vocabulary) */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--c-line); border-radius: var(--r-pill);
+  font-family: var(--font-sans); font-size: var(--fs-small);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted);
+  background: transparent;
+}
+.pill--pop { border-color: var(--c-pop); color: var(--c-pop); }
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 0.75em 1.3em; border-radius: var(--r-pill);
+  background: var(--c-pop); color: var(--c-on-pop);
+  font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-small);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: transform var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+}
+.btn-pill:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-pill .arrow { transition: transform var(--dur-2) var(--ease-out); }
+.btn-pill:hover .arrow { transform: translate(3px, -3px); }
+.circle-arrow {
+  display: inline-grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid var(--c-line); color: var(--c-ink);
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+
+/* Animated underline-draw for inline links (opt-in via .link-draw) — gradient-free */
+.link-draw { position: relative; text-decoration: none; }
+.link-draw::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.link-draw:hover, .link-draw:focus-visible { text-decoration: none; }
+.link-draw:hover::after, .link-draw:focus-visible::after { transform: scaleX(1); }
+
+/* Scroll-reveal utility — progressive enhancement.
+   Hidden only when JS is active and motion is allowed; otherwise content shows normally. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--dur-3) var(--ease-out) var(--reveal-delay, 0ms),
+      transform var(--dur-3) var(--ease-out) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  html.js [data-reveal].is-visible { opacity: 1; transform: none; }
+}
+
+/* Cute flower cursor companion (desktop only; activated by JS) */
+.cursor-accent {
+  position: fixed; left: 0; top: 0; z-index: 60;
+  width: 26px; height: 26px;
+  pointer-events: none;
+  /* Position only — never scale this element, or the translate would scale too. */
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+  display: none;
+}
+.cursor-flower {
+  width: 100%; height: 100%; display: block;
+  transform-origin: 50% 50%;
+  scale: 1;
+  animation: cursor-spin 9s linear infinite;
+  filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.18));
+  transition: scale var(--dur-2) var(--ease-out);
+}
+@keyframes cursor-spin { to { transform: rotate(360deg); } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-accent { display: block; }
+  .cursor-accent.is-active { opacity: 0.95; }
+  /* Scale the flower itself (not the positioned wrapper) so the pointer stays aligned. */
+  .cursor-accent.is-hovering .cursor-flower { scale: 1.5; }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
