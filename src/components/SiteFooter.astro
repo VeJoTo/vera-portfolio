@@ -1,4 +1,5 @@
 ---
+import FlowerMark from './FlowerMark.astro';
 const email = 'vera@canuto.no';
 const links = [
   { href: `mailto:${email}`, label: email },
@@ -9,7 +10,7 @@ const links = [
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-cta-row">
-      <p class="footer-cta">Let's make something<br />people <em>actually enjoy</em> using.</p>
+      <p class="footer-cta">Let's make something<br />people <em>actually enjoy</em> using. <FlowerMark tone="light" /></p>
       <a class="footer-mail" href={`mailto:${email}`} aria-label={`Email ${email}`}>
         <span class="circle-arrow footer-arrow">↗</span>
       </a>
