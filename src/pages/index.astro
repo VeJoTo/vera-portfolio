@@ -9,17 +9,23 @@ const featured = (await getCollection('work'))
 ---
 <BaseLayout title="Vera Canuto — Interaction & UX Designer">
   <section class="hero container">
-    <span class="label">Available for design roles</span>
-    <h1>Interaction &amp; UX&nbsp;Designer crafting clear, human products.</h1>
-    <p class="prose muted">I'm Vera — a Media &amp; Interaction Design student at the University of Bergen. I research, design, and build digital experiences end to end.</p>
+    <span class="label" data-reveal style="--reveal-delay:0ms">Available for design roles</span>
+    <h1 data-reveal style="--reveal-delay:90ms">Interaction &amp; UX&nbsp;Designer crafting clear, human products.</h1>
+    <p class="prose muted" data-reveal style="--reveal-delay:200ms">I'm Vera — a Media &amp; Interaction Design student at the University of Bergen. I research, design, and build digital experiences end to end.</p>
   </section>
 
   <section class="container">
-    <h2 class="label section-label">Selected Work</h2>
+    <h2 class="label section-label" data-reveal>Selected Work</h2>
     <div class="work-grid">
-      {featured.map((entry) => <CaseStudyCard entry={entry} />)}
+      {featured.map((entry, i) => (
+        <div class="reveal-item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <CaseStudyCard entry={entry} />
+        </div>
+      ))}
     </div>
-    <p class="see-all"><a href="/work">See all work →</a></p>
+    <p class="see-all" data-reveal>
+      <a class="see-all-link link-draw" href="/work">See all work <span class="arrow">&#8594;</span></a>
+    </p>
   </section>
 </BaseLayout>
 
@@ -29,4 +35,7 @@ const featured = (await getCollection('work'))
   .section-label { display: block; margin-bottom: var(--s-3); }
   .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
   .see-all { margin-top: var(--s-4); font-family: var(--font-serif); font-size: var(--fs-h3); }
+  .see-all-link { display: inline-flex; align-items: center; gap: 0.4em; }
+  .see-all-link .arrow { transition: transform var(--dur-2) var(--ease-out); }
+  .see-all-link:hover .arrow { transform: translateX(4px); }
 </style>

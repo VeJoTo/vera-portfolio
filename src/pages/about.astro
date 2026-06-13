@@ -4,14 +4,14 @@ const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping',
 ---
 <BaseLayout title="About — Vera Canuto" description="About Vera Canuto, Interaction & UX Designer in Bergen.">
   <section class="container about">
-    <div class="about-text prose">
+    <div class="about-text prose" data-reveal style="--reveal-delay:0ms">
       <span class="label">About</span>
       <h1>Designer, researcher, builder.</h1>
       <p>I'm Vera Canuto, a Media &amp; Interaction Design student at the University of Bergen. I care about products that are clear, human, and genuinely useful — and I like being involved from research through to a working interface.</p>
       <p>Recently I've been building an interactive 3D gallery for my bachelor thesis and shaping design-system tooling at Everviz.</p>
-      <p><a class="cv-link" href="/cv.pdf">Download CV (PDF) →</a></p>
+      <p><a class="cv-link link-draw" href="/cv.pdf">Download CV (PDF) <span class="arrow">&#8594;</span></a></p>
     </div>
-    <aside class="about-side">
+    <aside class="about-side" data-reveal style="--reveal-delay:140ms">
       <span class="label">Skills</span>
       <ul class="skills">{skills.map((s) => <li>{s}</li>)}</ul>
       <span class="label">Education</span>
@@ -23,7 +23,9 @@ const skills = ['UX Research', 'Interaction Design', 'UI Design', 'Prototyping',
 <style>
   .about { padding-block: var(--s-5); display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-5); }
   @media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
-  .cv-link { font-family: var(--font-serif); font-size: var(--fs-h3); }
+  .cv-link { font-family: var(--font-serif); font-size: var(--fs-h3); display: inline-flex; align-items: center; gap: 0.4em; }
+  .cv-link .arrow { transition: transform var(--dur-2) var(--ease-out); }
+  .cv-link:hover .arrow { transform: translateX(4px); }
   .skills { list-style: none; padding: 0; margin: var(--s-1) 0 var(--s-4); }
   .skills li { padding: var(--s-1) 0; border-bottom: 1px solid var(--c-line); }
 </style>

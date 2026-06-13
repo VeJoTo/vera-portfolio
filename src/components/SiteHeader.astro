@@ -9,10 +9,10 @@ const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 <header class="site-header container">
-  <a href="/" class="brand">Vera Canuto</a>
+  <a href="/" class="brand link-draw">Vera Canuto</a>
   <nav>
     {nav.map((n) => (
-      <a href={n.href} class:list={['nav-link', { active: isActive(n.href) }]}>{n.label}</a>
+      <a href={n.href} class:list={['nav-link', 'link-draw', { active: isActive(n.href) }]}>{n.label}</a>
     ))}
   </nav>
 </header>
@@ -21,6 +21,12 @@ const isActive = (href: string) =>
   .site-header { display: flex; justify-content: space-between; align-items: baseline; padding-block: var(--s-3); }
   .brand { font-family: var(--font-serif); font-size: 1.25rem; }
   nav { display: flex; gap: var(--s-3); }
-  .nav-link { font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+  .nav-link {
+    font-size: var(--fs-small); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--c-muted); transition: color var(--dur-1) var(--ease-out);
+  }
+  .nav-link:hover { color: var(--c-ink); }
   .nav-link.active { color: var(--c-ink); }
+  /* keep the underline drawn on the current page */
+  .nav-link.active::after { transform: scaleX(1); }
 </style>

@@ -15,26 +15,28 @@ const { Content } = await render(entry);
 <BaseLayout title={`${title} — Vera Canuto`} description={summary}>
   <article>
     <header class="cs-header container">
-      <span class="label">{role} · {year}</span>
-      <h1>{title}</h1>
-      <p class="prose muted summary">{summary}</p>
+      <span class="label" data-reveal style="--reveal-delay:0ms">{role} · {year}</span>
+      <h1 data-reveal style="--reveal-delay:80ms">{title}</h1>
+      <p class="prose muted summary" data-reveal style="--reveal-delay:170ms">{summary}</p>
       {tags.length > 0 && (
-        <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+        <ul class="tags" data-reveal style="--reveal-delay:240ms">{tags.map((t) => <li>{t}</li>)}</ul>
       )}
     </header>
 
     <div class="cs-cover container">
-      <Image src={cover} alt={`${title} hero`} widths={[600, 1200, 1800]} sizes="100vw" />
+      <div class="cs-cover-frame" transition:name={`cover-${entry.id}`}>
+        <Image src={cover} alt={`${title} hero`} widths={[600, 1200, 1800]} sizes="100vw" />
+      </div>
     </div>
 
     <div class="cs-body container">
-      <div class="prose">
+      <div class="prose" data-reveal>
         <Content />
       </div>
     </div>
 
     {liveEmbed && (
-      <div class="cs-embed container">
+      <div class="cs-embed container" data-reveal>
         <span class="label">Live Demo</span>
         <div class="embed-frame">
           <iframe src={liveEmbed} title={`${title} live demo`} loading="lazy" allowfullscreen></iframe>
@@ -49,7 +51,31 @@ const { Content } = await render(entry);
   .summary { margin-top: var(--s-2); font-size: var(--fs-h3); }
   .tags { list-style: none; display: flex; gap: var(--s-1); flex-wrap: wrap; padding: 0; margin-top: var(--s-3); }
   .tags li { font-size: var(--fs-small); border: 1px solid var(--c-line); padding: 0.2em 0.7em; border-radius: 999px; color: var(--c-muted); }
+
   .cs-cover { margin-block: var(--s-3) var(--s-5); }
+  .cs-cover-frame {
+    aspect-ratio: 16 / 10;
+    overflow: clip;
+    border: 1px solid var(--c-line);
+  }
+  .cs-cover-frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Subtle scroll-driven parallax — progressive enhancement, motion-safe */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cs-cover-frame :global(img) {
+        scale: 1.12;
+        animation: cover-parallax linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+      @keyframes cover-parallax {
+        from { transform: translateY(-6%); }
+        to { transform: translateY(6%); }
+      }
+    }
+  }
+
   .cs-body :global(h2) { margin-top: var(--s-5); }
   .cs-body :global(img) { margin-block: var(--s-3); border: 1px solid var(--c-line); }
   .cs-embed { margin-top: var(--s-5); }
