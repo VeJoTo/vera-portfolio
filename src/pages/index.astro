@@ -5,6 +5,7 @@ import CaseStudyCard from '../components/CaseStudyCard.astro';
 import SpinBadge from '../components/SpinBadge.astro';
 import Hydrangea from '../components/Hydrangea.astro';
 import FlowerMark from '../components/FlowerMark.astro';
+import RosemalingFlourish from '../components/RosemalingFlourish.astro';
 
 const featured = (await getCollection('work'))
   .filter((e) => e.data.featured)
@@ -43,6 +44,10 @@ const featured = (await getCollection('work'))
       <a class="see-all-link link-draw" href="/work">See all work <span class="arrow">→</span></a>
     </p>
   </section>
+
+  <div class="flourish" data-reveal>
+    <RosemalingFlourish size={320} />
+  </div>
 </BaseLayout>
 
 <style>
@@ -76,4 +81,5 @@ const featured = (await getCollection('work'))
   .see-all-link { display: inline-flex; align-items: center; gap: 0.4em; }
   .see-all-link .arrow { transition: transform var(--dur-2) var(--ease-out); }
   .see-all-link:hover .arrow { transform: translateX(4px); }
+  .flourish { display: flex; justify-content: center; padding-block: var(--s-5) var(--s-3); }
 </style>
